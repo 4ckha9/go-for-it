@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Marine LISP Studio - v4.0 Local</title>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/encoding-japanese/2.0.0/encoding.min.js"></script>
+    
+    <link rel="stylesheet" href="katex.min.css">
+    <script src="katex.min.js"></script>
+    <script src="auto-render.min.js"></script>
+    
+    <script src="react.development.js"></script>
+    <script src="react-dom.development.js"></script>
+    <script src="babel.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <button class="btn-sync" onclick="syncFolder()">📂 フォルダ同期</button>
+        <button onclick="createNewNote()">＋ 新規</button>
+        <button onclick="document.getElementById('file-input').click()">📁 MD一括読込</button>
+        <button onclick="exportNote()">💾 MD保存</button>
+        <button class="btn-lisp" onclick="saveLispToLocal()">💾 LISP直接保存(ANSI)</button>
+        <input type="file" id="file-input" style="display:none;" accept=".md" multiple onchange="importMultipleNotes(this)">
+        <span id="folder-label">未同期</span>
+        <div class="version-tag">Marine LISP Studio v4.0 (Local Only)</div>
+    </header>
+
+    <aside>
+        <div class="search-area">
+            <input type="text" id="search-input" placeholder="検索..." oninput="renderList()">
+            <button class="btn-del" onclick="deleteCurrentNote()">🗑️</button>
+        </div>
+        <div class="tag-filter-area" id="tag-list"></div>
+        <ul id="note-list"></ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="pane">
+            <div class="pane-header">LISP EDITOR <span id="bracket-counter">() OK</span></div>
+            <textarea id="editor" spellcheck="false" oninput="onEditorInput()"></textarea>
+        </div>
+
+        <div class="pane">
+            <div class="pane-header">PREVIEW</div>
+            <div id="preview"></div>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
